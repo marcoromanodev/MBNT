@@ -1,3 +1,54 @@
+// Keep payment rows within the available form width in both page and modal checkout.
+const paymentStyle = document.createElement('style');
+paymentStyle.textContent = `
+    #final-form .payment-option {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 10px;
+        box-sizing: border-box;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
+    #final-form .payment-option input[type="radio"] {
+        width: auto;
+        margin: 0;
+        padding: 0;
+    }
+    #final-form .payment-option label {
+        min-width: 0;
+        flex-wrap: wrap;
+        gap: 6px 10px;
+    }
+    #final-form .payment-label {
+        flex: 1 1 8em;
+        white-space: normal;
+        overflow: visible;
+    }
+    #final-form .payment-logos {
+        margin-left: 0;
+        flex-wrap: wrap;
+        max-width: 100%;
+        min-width: 0;
+    }
+    #final-form .payment-logos img {
+        max-width: 100%;
+        object-fit: contain;
+    }
+    #final-form .more-logos-box {
+        contain: inline-size;
+        position: static;
+        transform: none;
+        box-sizing: border-box;
+        flex: 1 0 100%;
+        max-width: 100%;
+        flex-wrap: wrap;
+        gap: 4px;
+        justify-content: center;
+    }
+    #final-form .more-logos-box img { margin: 0; }
+`;
+document.head.appendChild(paymentStyle);
+
 let cart = [];
 
 const ANALYTICS_KEY = 'mbnt_analytics_events';
