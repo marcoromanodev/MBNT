@@ -2201,9 +2201,6 @@ function populateCartPage() {
             page.appendChild(fullSite);
             fullSite.style.display = 'block';
             fullSite.style.marginTop = '10px';
-            if (typeof toggleFullSiteLink === 'function') {
-                window.removeEventListener('scroll', toggleFullSiteLink);
-            }
         }
         const footer = document.querySelector('footer');
         if (footer) footer.style.display = 'none';
