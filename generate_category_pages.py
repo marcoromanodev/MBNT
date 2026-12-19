@@ -18,7 +18,7 @@ categories = [
     ("bags", "Bags"),
     ("accessories", "Accessories"),
     ("shoes", "Shoes"),
-    ("gym", "Gym"),
+    ("sport", "Sport"),
     ("skate", "Skate"),
     ("all", "All"),
 ]

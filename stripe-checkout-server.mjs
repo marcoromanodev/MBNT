@@ -498,7 +498,7 @@ async function handleAdminPages(req,res){
   const productSlugs=products.map((p)=>slugifyProductPage(p.name||p.id));
   const names=new Set([...defaults.pages.map((p)=>p.slug),...productSlugs]);
   const adminPages=[];
-  const collectionHints=['shop.html','all.html','new.html','jackets.html','shirts.html','tops-sweaters.html','sweatshirts.html','pants.html','t-shirts.html','hats.html','bags.html','accessories.html','shoes.html','gym.html','skate.html','babynot.html'];
+  const collectionHints=['shop.html','all.html','new.html','jackets.html','shirts.html','tops-sweaters.html','sweatshirts.html','pants.html','t-shirts.html','hats.html','bags.html','accessories.html','shoes.html','sport.html','skate.html','babynot.html'];
   const infoHints=['about.html','privacy.html','terms.html','faq.html','contact.html','accessibility.html','mailinglist.html','news.html','stores.html'];
   const pages=[...names].map((slug)=>{
     let type='Blank Page';
