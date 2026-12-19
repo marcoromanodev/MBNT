@@ -162,6 +162,36 @@ async function readBody(req) {
   return Buffer.concat(chunks).toString('utf8');
 }
 
+const { sportProducts } = JSON.parse(await fs.readFile(new URL('./stripe-config.json', import.meta.url), 'utf8'));
+let sportPriceRequest;
+let sportPriceExpiry = 0;
+
+async function fetchSportPrices() {
+  const query = new URLSearchParams({ active: 'true', 'expand[]': 'data.default_price' });
+  for (const id of Object.values(sportProducts)) query.append('ids[]', id);
+  const { data } = await stripeApiRequest('/v1/products?' + query);
+  const prices = {};
+  for (const [slug, id] of Object.entries(sportProducts)) {
+    const price = data.find(product => product.id === id)?.default_price;
+    if (price?.active && price.product === id && price.type === 'one_time' &&
+        price.currency === 'usd' && Number.isSafeInteger(price.unit_amount) && price.unit_amount > 0) {
+      prices[slug] = { id: price.id, cents: price.unit_amount };
+    }
+  }
+  return prices;
+}
+
+function getSportPrices() {
+  if (!sportPriceRequest || Date.now() >= sportPriceExpiry) {
+    sportPriceExpiry = Date.now() + 60000;
+    sportPriceRequest = fetchSportPrices().catch(error => {
+      sportPriceRequest = null;
+      throw error;
+    });
+  }
+  return sportPriceRequest;
+}
+
 async function handleCreateCheckoutSession(req, res) {
   const requestOrigin = req.headers.origin || '';
 
@@ -178,12 +208,12 @@ async function handleCreateCheckoutSession(req, res) {
   }
 
   const items = Array.isArray(body?.items) ? body.items : [];
-  const lineItems = items
+  const lineItems = items.length ? items
     .map((item) => ({
       price: typeof item?.priceId === 'string' ? item.priceId.trim() : '',
       quantity: Number.isFinite(Number(item?.quantity)) ? Math.max(1, Number(item.quantity)) : 1
     }))
-    .filter((item) => item.price.startsWith('price_'));
+    .filter((item) => item.price.startsWith('price_')) : sanitizeLineItems(body);
   if (!lineItems.length) {
     return jsonResponse(
       res,
@@ -552,6 +582,11 @@ const server = createServer(async (req, res) => {
       res.writeHead(204, corsHeaders(requestOrigin));
       res.end();
       return;
+    }
+
+    if (req.method === 'GET' && pathname === '/api/stripe/sport-prices') {
+      if (!stripeSecretKey) return jsonResponse(res, 503, {}, requestOrigin);
+      return jsonResponse(res, 200, await getSportPrices(), requestOrigin);
     }
 
     if (req.method === 'POST' && (pathname === '/api/stripe/create-checkout-session' || pathname === '/api/create-checkout-session')) {

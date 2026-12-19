@@ -3,6 +3,15 @@
   "checkoutEndpoint": "https://maybenot-stripe-api.onrender.com/api/stripe/create-checkout-session",
   "successUrl": "/success.html",
   "cancelUrl": "/cart.html",
+  "sportProducts": {
+    "sport-1": "prod_VnelYtsfvt8D5R",
+    "sport-2": "prod_VnemwmnFglSLi8",
+    "sport-3": "prod_Vq6Se3ii56DYSp",
+    "sport-4": "prod_Vq6Tep2qqcdAUP",
+    "sport-5": "prod_Vq6UanVJgOb7wN",
+    "sport-6": "prod_Vq6UO2qr6tFwAX",
+    "xolo-sport": "prod_Vq6V4FZyNlrnvU"
+  },
   "priceLookup": {
     "t-shirt": "price_1TMrxb6vAbsTB4QVVI8wB6tb",
     "hoodie": "price_1TMrwq6vAbsTB4QVGhANJDBO",
