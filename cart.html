@@ -512,7 +512,8 @@
         }
 
         .full-site-link {
-            display: none;
+            display: block;
+            box-sizing: border-box;
             width: 100%;
             text-align: center;
             padding: 10px;
@@ -521,10 +522,17 @@
         }
 
         @media (min-width: 769px) {
-            footer {
-                position: fixed;
-                bottom: 0;
+            body {
+                display: flex;
+                flex-direction: column;
+                min-height: 100vh;
+                min-height: 100dvh;
+            }
+            .cart-page {
                 width: 100%;
+            }
+            footer {
+                margin-top: auto;
             }
         }
         .header-container { position: sticky; top: 0; z-index: 1000; }
@@ -780,17 +788,6 @@
     }
     updateChicagoTime();
     setInterval(updateChicagoTime, 1000);
-
-    function toggleFullSiteLink() {
-        var fullSiteLink = document.getElementById('full-site-link');
-        if (window.innerHeight + window.scrollY >= document.body.offsetHeight) {
-            fullSiteLink.style.display = 'block';
-        } else {
-            fullSiteLink.style.display = 'none';
-        }
-    }
-    window.addEventListener('scroll', toggleFullSiteLink);
-    toggleFullSiteLink();
 </script>
     <script src="footer-highlight.js"></script>
 </body>
