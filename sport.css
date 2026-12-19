@@ -4,3 +4,7 @@ body,
 footer .footer-links {
     background-color: #B2B6BA;
 }
+
+nav.mobile-nav ul li {
+    border-bottom-color: #000;
+}
