@@ -94,6 +94,7 @@ const stripeProductAliases = {
     skateboard2: ['stakeboard2', 'stakeboard-2']
 };
 
+const sportProductKeys = ['sport-1', 'sport-2', 'sport-3', 'sport-4', 'sport-5', 'sport-6', 'xolo-sport'];
 function buildStripeLookupAliasMap() {
     const aliasMap = {};
     const register = (alias, canonical) => {
@@ -101,7 +102,7 @@ function buildStripeLookupAliasMap() {
         if (normalized) aliasMap[normalized] = canonical;
     };
 
-    Object.keys(defaultPriceLookup).forEach(canonical => {
+    [...Object.keys(defaultPriceLookup), ...sportProductKeys].forEach(canonical => {
         register(canonical, canonical);
         const aliases = stripeProductAliases[canonical] || [];
         aliases.forEach(alias => register(alias, canonical));
@@ -112,6 +113,7 @@ function buildStripeLookupAliasMap() {
 
 const stripeLookupAliasMap = buildStripeLookupAliasMap();
 const activeStripeProductKeys = new Set([
+    ...sportProductKeys,
     ...Object.keys(defaultPriceLookup),
     'blank-shirt',
     'blank-shirt-3pack',
@@ -621,7 +623,7 @@ async function getExpressCheckoutClientSecret(container = document, options = {}
 }
 
 function prewarmExpressCheckout(container = document, options = {}) {
-    if (!cart.length) return;
+    if (!cart.length) return Promise.resolve();
     if (!expressCheckoutReadyPromise) {
         expressCheckoutReadyPromise = Promise.resolve()
             .then(() => preloadStripe())

@@ -145,6 +145,7 @@ document.addEventListener('DOMContentLoaded', () => {
     'backpack.html': 'bags.html',
     'truckerhat.html': 'hats.html',
     'camohat.html': 'hats.html',
+    'sport-shirt.html': '/sport',
     'blankshirt.html': 't-shirts.html',
     'socks.html': 'accessories.html',
     'skateboard1.html': 'skate.html',
